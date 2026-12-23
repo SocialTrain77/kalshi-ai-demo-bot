@@ -36,18 +36,20 @@ def num(x, default=0.0):
         return default
 
 def cents_to_prob(v):
-    return num(v, -1) / 100.0 if v is not None else -1
+    if v is None or v == "":
+        return None
+    return float(v)
 
 def market_rows(markets):
     rows = []
     for m in markets:
-        yes_bid = cents_to_prob(m.get("yes_bid"))
-        yes_ask = cents_to_prob(m.get("yes_ask"))
-        if not (0 < yes_bid < 1 and 0 < yes_ask < 1 and yes_bid <= yes_ask):
+        yes_bid = cents_to_prob(m.get("yes_bid_dollars"))
+        yes_ask = cents_to_prob(m.get("yes_ask_dollars"))
+        if yes_bid is None or yes_ask is None or not (0 < yes_bid < 1 and 0 < yes_ask < 1 and yes_bid <= yes_ask):
             continue
         spread = yes_ask - yes_bid
         mid = (yes_bid + yes_ask) / 2
-        volume = num(m.get("volume_24h", m.get("volume", 0)))
+        volume = num(m.get("volume_24h_fp", m.get("volume_24h", m.get("volume", 0))))
         rows.append({
             "ticker": m.get("ticker", ""),
             "title": m.get("title", m.get("subtitle", "")),
