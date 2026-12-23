@@ -91,11 +91,11 @@ yes_ask = cents_to_prob(yes_ask_raw)
 
 if yes_bid is not None and yes_bid > 1:
     yes_bid /= 100
-
+ 
 if yes_ask is not None and yes_ask > 1:
     yes_ask /= 100
 
-        if yes_bid is None or yes_ask is None:
+if yes_bid is None or yes_ask is None:
             continue
 
         spread = yes_ask - yes_bid
