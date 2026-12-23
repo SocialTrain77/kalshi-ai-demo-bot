@@ -42,25 +42,65 @@ def cents_to_prob(v):
 
 def market_rows(markets):
     rows = []
+
+    crypto_words = [
+        "bitcoin", "btc", "ethereum", "eth",
+        "crypto", "solana", "doge", "dogecoin",
+        "cryptocurrency"
+    ]
+
+    sports_words = [
+        "nfl", "nba", "mlb", "nhl", "football",
+        "basketball", "baseball", "soccer",
+        "tennis", "golf", "sports", "ufc",
+        "hockey", "college football"
+    ]
+
+    economics_words = [
+        "inflation", "cpi", "interest rate",
+        "federal reserve", "fed", "gdp",
+        "unemployment", "jobs report",
+        "treasury", "economic", "recession",
+        "pce", "payroll"
+    ]
+
+    allowed = crypto_words + sports_words + economics_words
+
     for m in markets:
-        yes_bid = cents_to_prob(m.get("yes_bid_dollars"))
-        yes_ask = cents_to_prob(m.get("yes_ask_dollars"))
-        if yes_bid is None or yes_ask is None or not (0 < yes_bid < 1 and 0 < yes_ask < 1 and yes_bid <= yes_ask):
+        market_text = " ".join(
+            str(m.get(k, ""))
+            for k in (
+                "title", "subtitle", "category",
+                "event_ticker", "ticker"
+            )
+        ).lower()
+
+        if not any(word in market_text for word in allowed):
             continue
+
+        yes_bid = cents_to_prob(m.get("yes_bid"))
+        yes_ask = cents_to_prob(m.get("yes_ask"))
+
+        if yes_bid is None or yes_ask is None:
+            continue
+
         spread = yes_ask - yes_bid
         mid = (yes_bid + yes_ask) / 2
-        volume = num(m.get("volume_24h_fp", m.get("volume_24h", m.get("volume", 0))))
+
+        volume = num(m.get("volume_24h_fp", 0))
+
         rows.append({
             "ticker": m.get("ticker", ""),
-            "title": m.get("title", m.get("subtitle", "")),
-            "category": m.get("category", "Uncategorized"),
+            "title": m.get("title", ""),
+            "category": m.get("category", ""),
             "yes_bid": yes_bid,
             "yes_ask": yes_ask,
             "mid": mid,
             "spread": spread,
             "volume_24h": volume,
-            "close_time": m.get("close_time", ""),
+            "close_time": m.get("close_time", "")
         })
+
     return rows
 
 def load_state():
