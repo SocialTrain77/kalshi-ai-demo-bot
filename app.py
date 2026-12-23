@@ -144,7 +144,7 @@ if refresh or auto or "last_scan" not in st.session_state:
         with st.spinner("Loading open Kalshi markets..."):
             raw = get_markets()
 
-                    if raw:
+            if raw:
                 st.subheader("API Diagnostics")
                 st.write("Markets received:", len(raw))
                 st.json({
