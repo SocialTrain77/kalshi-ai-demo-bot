@@ -98,7 +98,7 @@ if yes_ask is not None and yes_ask > 1:
 if yes_bid is None or yes_ask is None:
             continue
 
-        spread = yes_ask - yes_bid
+    spread = yes_ask - yes_bid
         mid = (yes_bid + yes_ask) / 2
 
         volume = num(m.get("volume_24h_fp", 0))
