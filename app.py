@@ -143,6 +143,19 @@ if refresh or auto or "last_scan" not in st.session_state:
     try:
         with st.spinner("Loading open Kalshi markets..."):
             raw = get_markets()
+
+if raw:
+    st.subheader("API Diagnostics")
+
+    st.write("Markets received:", len(raw))
+
+    st.json({
+        "available_fields": list(raw[0].keys()),
+        "volume_24h_fp": raw[0].get("volume_24h_fp"),
+        "volume_24h": raw[0].get("volume_24h"),
+        "volume": raw[0].get("volume")
+    })
+
         rows = market_rows(raw)
         st.session_state.last_scan = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         st.session_state.market_rows = rows
