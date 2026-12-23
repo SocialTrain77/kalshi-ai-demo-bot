@@ -78,8 +78,22 @@ def market_rows(markets):
         if not any(word in market_text for word in allowed):
             continue
 
-        yes_bid = cents_to_prob(m.get("yes_bid"))
-        yes_ask = cents_to_prob(m.get("yes_ask"))
+        yes_bid_raw = m.get("yes_bid_dollars")
+if yes_bid_raw is None:
+    yes_bid_raw = m.get("yes_bid")
+
+yes_ask_raw = m.get("yes_ask_dollars")
+if yes_ask_raw is None:
+    yes_ask_raw = m.get("yes_ask")
+
+yes_bid = cents_to_prob(yes_bid_raw)
+yes_ask = cents_to_prob(yes_ask_raw)
+
+if yes_bid is not None and yes_bid > 1:
+    yes_bid /= 100
+
+if yes_ask is not None and yes_ask > 1:
+    yes_ask /= 100
 
         if yes_bid is None or yes_ask is None:
             continue
