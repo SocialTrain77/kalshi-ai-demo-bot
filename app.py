@@ -11,7 +11,7 @@ STATE = Path("paper_state.csv")
 MAX_TRADE_DOLLARS = 5.00
 STARTING_CASH = 100.00
 MIN_VOLUME_24H = 10
-MIN_EDGE = 0.04
+MIN_EDGE = 0.025
 MIN_CONFIDENCE = 0.60
 
 st.set_page_config(page_title="Kalshi AI — Demo Trader", layout="wide")
